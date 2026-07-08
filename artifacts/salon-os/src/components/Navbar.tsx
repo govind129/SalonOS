@@ -8,6 +8,25 @@ export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const { theme, setTheme } = useTheme();
 
+  // "system" resolves to dark in most cases; treat anything that isn't explicitly "light" as dark
+  const isDark = theme !== 'light';
+
+  const navLinks = [
+    { label: 'Features', href: '#features' },
+    { label: 'Intelligence', href: '#ai' },
+    { label: 'Pricing', href: '#pricing' },
+    { label: 'Stories', href: '#social-proof' },
+  ];
+
+  const handleAnchorClick = (href: string) => {
+    setIsOpen(false);
+    // Allow wouter to handle navigation; for hash links scroll to target
+    if (href.startsWith('#')) {
+      const el = document.getElementById(href.slice(1));
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
     <motion.nav 
       initial={{ y: -100, opacity: 0 }}
@@ -24,19 +43,26 @@ export function Navbar() {
         </Link>
 
         <div className="hidden md:flex items-center gap-8 text-sm font-medium text-muted-foreground">
-          <a href="#features" className="hover:text-foreground transition-colors">Features</a>
-          <a href="#ai" className="hover:text-foreground transition-colors">Intelligence</a>
-          <a href="#pricing" className="hover:text-foreground transition-colors">Pricing</a>
-          <a href="#social-proof" className="hover:text-foreground transition-colors">Stories</a>
+          {navLinks.map(({ label, href }) => (
+            <a
+              key={href}
+              href={href}
+              onClick={(e) => { e.preventDefault(); handleAnchorClick(href); }}
+              className="hover:text-foreground transition-colors cursor-pointer"
+            >
+              {label}
+            </a>
+          ))}
         </div>
       </div>
 
       <div className="hidden md:flex items-center gap-4">
         <button
-          onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+          onClick={() => setTheme(isDark ? 'light' : 'dark')}
+          aria-label="Toggle theme"
           className="p-2 text-muted-foreground hover:text-foreground transition-colors rounded-full hover:bg-secondary"
         >
-          {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
         </button>
         <Link href="/login" className="text-sm font-medium hover:text-primary transition-colors">
           Sign In
@@ -46,20 +72,44 @@ export function Navbar() {
         </Link>
       </div>
 
-      <button className="md:hidden text-foreground" onClick={() => setIsOpen(!isOpen)}>
-        {isOpen ? <X /> : <Menu />}
+      <button
+        className="md:hidden text-foreground p-2 rounded-lg hover:bg-secondary transition-colors"
+        aria-label={isOpen ? 'Close menu' : 'Open menu'}
+        onClick={() => setIsOpen(!isOpen)}
+      >
+        {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
       </button>
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="absolute top-full left-0 right-0 bg-background/95 backdrop-blur-xl border-b border-border p-6 flex flex-col gap-4 shadow-2xl md:hidden">
-          <a href="#features" onClick={() => setIsOpen(false)} className="text-lg font-medium text-muted-foreground hover:text-foreground">Features</a>
-          <a href="#ai" onClick={() => setIsOpen(false)} className="text-lg font-medium text-muted-foreground hover:text-foreground">Intelligence</a>
-          <a href="#pricing" onClick={() => setIsOpen(false)} className="text-lg font-medium text-muted-foreground hover:text-foreground">Pricing</a>
+        <motion.div
+          initial={{ opacity: 0, y: -8 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="absolute top-full left-0 right-0 bg-background/95 backdrop-blur-xl border-b border-border p-6 flex flex-col gap-4 shadow-2xl md:hidden"
+        >
+          {navLinks.map(({ label, href }) => (
+            <a
+              key={href}
+              href={href}
+              onClick={(e) => { e.preventDefault(); handleAnchorClick(href); }}
+              className="text-lg font-medium text-muted-foreground hover:text-foreground cursor-pointer"
+            >
+              {label}
+            </a>
+          ))}
           <hr className="border-border my-2" />
-          <Link href="/login" className="text-lg font-medium">Sign In</Link>
-          <Link href="/signup" className="text-lg font-medium text-primary">Start Free Trial</Link>
-        </div>
+          <div className="flex items-center justify-between">
+            <span className="text-sm text-muted-foreground">Theme</span>
+            <button
+              onClick={() => setTheme(isDark ? 'light' : 'dark')}
+              className="flex items-center gap-2 text-sm font-medium px-3 py-1.5 rounded-full bg-secondary hover:bg-secondary/80 transition-colors"
+            >
+              {isDark ? <><Sun className="w-3.5 h-3.5" /> Light</> : <><Moon className="w-3.5 h-3.5" /> Dark</>}
+            </button>
+          </div>
+          <Link href="/login" className="text-lg font-medium" onClick={() => setIsOpen(false)}>Sign In</Link>
+          <Link href="/signup" className="text-lg font-medium text-primary" onClick={() => setIsOpen(false)}>Start Free Trial</Link>
+        </motion.div>
       )}
     </motion.nav>
   );

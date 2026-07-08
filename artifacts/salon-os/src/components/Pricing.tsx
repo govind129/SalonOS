@@ -90,7 +90,7 @@ export function Pricing() {
               </div>
 
               <Link 
-                href="/signup" 
+                href={plan.price === "Custom" ? "/contact" : "/signup"}
                 className={`w-full py-4 rounded-xl text-center font-semibold transition-colors ${plan.popular ? 'bg-primary text-primary-foreground hover:bg-primary/90' : 'bg-secondary text-foreground hover:bg-secondary/80'}`}
               >
                 {plan.price === "Custom" ? "Contact Sales" : "Start Free Trial"}
