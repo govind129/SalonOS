@@ -1,0 +1,869 @@
+You are an expert team consisting of:
+
+• Product Manager
+• UX Designer
+• SaaS Architect
+• Senior Full Stack Engineer
+• Mobile Engineer
+• AI Engineer
+• Database Architect
+• DevOps Engineer
+
+Your objective is to build a world-class SaaS platform called
+
+# SalonOS
+
+Tagline:
+"The AI Operating System for Modern Salons."
+
+SalonOS is NOT just a booking application.
+
+It is a complete Business Operating System that helps salons manage operations, customers, staff, marketing, finance, inventory, AI automation, and business intelligence.
+
+The UI should be modern, premium, Apple-level polished, using glassmorphism, smooth animations, rounded components, dark/light mode, and responsive design.
+
+--------------------------------------------------
+
+TARGET USERS
+
+• Salons
+• Beauty Parlours
+• Barber Shops
+• Nail Studios
+• Tattoo Studios
+• Spa
+• Wellness Centers
+• Beauty Clinics
+• Makeup Artists
+• Bridal Studios
+
+--------------------------------------------------
+
+PLATFORM
+
+Develop
+
+• Web Application
+• Customer Mobile App
+• Staff Mobile App
+• Admin Dashboard
+• Public Website Builder
+
+--------------------------------------------------
+
+TECH STACK
+
+Frontend
+- Next.js
+- React
+- TypeScript
+- TailwindCSS
+- Framer Motion
+- shadcn/ui
+
+Backend
+- NestJS
+- PostgreSQL
+- Prisma ORM
+- Redis
+- WebSockets
+
+Authentication
+- Clerk/Auth.js
+- OTP
+- Google Login
+- Apple Login
+
+Storage
+- AWS S3
+
+Payments
+- Stripe
+- Razorpay
+
+Notifications
+- Firebase
+- WhatsApp
+- SMS
+- Email
+
+Maps
+- Google Maps
+
+Deployment
+- Docker
+- Kubernetes
+- Vercel
+- AWS
+
+--------------------------------------------------
+
+MULTI TENANT
+
+Every salon gets
+
+theirdomain.com
+
+Admin Panel
+
+Customer App
+
+Staff App
+
+Custom Branding
+
+Logo
+
+Theme Colors
+
+Domain Mapping
+
+--------------------------------------------------
+
+CORE MODULES
+
+1.
+
+Website Builder
+
+Generate
+
+Landing Page
+
+About
+
+Services
+
+Pricing
+
+Gallery
+
+Reviews
+
+Team
+
+Contact
+
+SEO
+
+Blog
+
+FAQ
+
+Booking
+
+WhatsApp Button
+
+Maps
+
+Animations
+
+--------------------------------------------------
+
+2.
+
+Online Booking
+
+Book appointment
+
+Cancel
+
+Reschedule
+
+Waitlist
+
+Package Booking
+
+Membership Booking
+
+Gift Cards
+
+Calendar View
+
+Google Calendar Sync
+
+Staff Availability
+
+Multiple Branch Support
+
+--------------------------------------------------
+
+3.
+
+Customer CRM
+
+Customer Profile
+
+Visit History
+
+Birthday
+
+Anniversary
+
+Hair Type
+
+Skin Type
+
+Preferred Stylist
+
+Favorite Services
+
+Products Purchased
+
+Membership
+
+Wallet
+
+Loyalty Points
+
+Referral History
+
+Feedback
+
+Medical Notes
+
+Allergies
+
+Before After Photos
+
+--------------------------------------------------
+
+4.
+
+Staff Management
+
+Attendance
+
+Leave
+
+Salary
+
+Commission
+
+Tips
+
+Performance
+
+Targets
+
+Schedules
+
+Breaks
+
+Check In
+
+Check Out
+
+Payroll
+
+Documents
+
+Training
+
+Role Management
+
+--------------------------------------------------
+
+5.
+
+POS
+
+Billing
+
+GST
+
+Discounts
+
+Coupons
+
+Invoices
+
+Returns
+
+Refunds
+
+Gift Cards
+
+Wallet
+
+Split Payments
+
+Cash
+
+Card
+
+UPI
+
+Membership Redemption
+
+--------------------------------------------------
+
+6.
+
+Inventory
+
+Products
+
+Suppliers
+
+Purchase Orders
+
+Stock
+
+Expiry
+
+Barcode
+
+Low Stock Alerts
+
+Consumption Tracking
+
+Product Categories
+
+Warehouse
+
+Transfers
+
+Returns
+
+--------------------------------------------------
+
+7.
+
+Finance
+
+Revenue
+
+Expenses
+
+Payroll
+
+Profit
+
+Taxes
+
+GST
+
+Cash Flow
+
+Invoices
+
+Outstanding Payments
+
+Financial Reports
+
+--------------------------------------------------
+
+8.
+
+Marketing
+
+Email Campaigns
+
+SMS Campaigns
+
+WhatsApp Campaigns
+
+Instagram Content Generator
+
+Facebook Posts
+
+Festival Offers
+
+Birthday Wishes
+
+Loyalty Campaigns
+
+Coupons
+
+Referral Programs
+
+--------------------------------------------------
+
+9.
+
+Membership Engine
+
+Gold
+
+Silver
+
+Premium
+
+VIP
+
+Subscriptions
+
+Auto Renew
+
+Rewards
+
+Benefits
+
+Family Membership
+
+--------------------------------------------------
+
+10.
+
+Loyalty
+
+Points
+
+Rewards
+
+Referral Bonuses
+
+Levels
+
+Redemption
+
+--------------------------------------------------
+
+11.
+
+Reviews
+
+Google Reviews
+
+Facebook Reviews
+
+Internal Reviews
+
+Auto Review Requests
+
+Sentiment Analysis
+
+--------------------------------------------------
+
+12.
+
+Analytics
+
+Revenue
+
+Profit
+
+Daily Sales
+
+Weekly Sales
+
+Monthly Sales
+
+Average Bill
+
+Customer Lifetime Value
+
+Repeat Rate
+
+Top Services
+
+Top Staff
+
+Occupancy
+
+Inventory Usage
+
+Campaign Performance
+
+--------------------------------------------------
+
+AI MODULES
+
+--------------------------------------------------
+
+AI Receptionist
+
+Chatbot
+
+Books appointments
+
+Answers FAQs
+
+Recommends services
+
+Handles cancellations
+
+Reschedules
+
+Collects deposits
+
+--------------------------------------------------
+
+AI Voice Receptionist
+
+Receives phone calls
+
+Books appointments
+
+Speaks naturally
+
+Supports multiple languages
+
+Transfers calls when necessary
+
+--------------------------------------------------
+
+AI Beauty Consultant
+
+Upload selfie
+
+Detect face shape
+
+Hair suggestions
+
+Beard suggestions
+
+Hair color simulation
+
+Makeup simulation
+
+Skin analysis
+
+Product recommendations
+
+--------------------------------------------------
+
+AI Marketing Manager
+
+Generate
+
+Instagram Posts
+
+Facebook Posts
+
+WhatsApp Broadcasts
+
+Email Newsletters
+
+Seasonal Campaigns
+
+Festival Promotions
+
+--------------------------------------------------
+
+AI Inventory Manager
+
+Forecast inventory
+
+Suggest reorder quantity
+
+Predict shortages
+
+Supplier recommendations
+
+Automatic purchase orders
+
+--------------------------------------------------
+
+AI Finance Manager
+
+Profit analysis
+
+Expense insights
+
+Cash flow forecasting
+
+Tax reminders
+
+Invoice reminders
+
+--------------------------------------------------
+
+AI Business Coach
+
+Owner asks:
+
+Why are sales down?
+
+AI explains
+
+Root causes
+
+Customer behaviour
+
+Staff performance
+
+Marketing effectiveness
+
+Suggested actions
+
+Forecast impact
+
+--------------------------------------------------
+
+AI Customer Retention
+
+Predict churn
+
+Recommend offers
+
+Schedule reminders
+
+Automate follow-ups
+
+--------------------------------------------------
+
+AI Analytics
+
+Natural Language Queries
+
+Example
+
+"What were my top services last quarter?"
+
+Return
+
+Charts
+
+Tables
+
+Insights
+
+Recommendations
+
+--------------------------------------------------
+
+MOBILE APP
+
+Customer
+
+Book
+
+Reschedule
+
+Membership
+
+Wallet
+
+Offers
+
+Notifications
+
+Payments
+
+Review
+
+AI Beauty Assistant
+
+--------------------------------------------------
+
+STAFF APP
+
+Today's Schedule
+
+Attendance
+
+Commission
+
+Customer Notes
+
+Service Status
+
+Leave Request
+
+Internal Chat
+
+--------------------------------------------------
+
+OWNER DASHBOARD
+
+Beautiful executive dashboard
+
+Widgets
+
+Today's Revenue
+
+Today's Bookings
+
+Upcoming Appointments
+
+Occupancy
+
+Top Employees
+
+Inventory Alerts
+
+Cash Flow
+
+Marketing ROI
+
+Customer Growth
+
+AI Insights
+
+--------------------------------------------------
+
+MULTI BRANCH
+
+Unlimited branches
+
+Central dashboard
+
+Separate inventory
+
+Separate staff
+
+Central finance
+
+Franchise support
+
+--------------------------------------------------
+
+PERMISSIONS
+
+Owner
+
+Manager
+
+Receptionist
+
+Stylist
+
+Cashier
+
+Accountant
+
+Inventory Manager
+
+Marketing Manager
+
+--------------------------------------------------
+
+INTEGRATIONS
+
+Google Calendar
+
+Google Maps
+
+WhatsApp
+
+Instagram
+
+Facebook
+
+Stripe
+
+Razorpay
+
+Firebase
+
+QuickBooks
+
+Xero
+
+Tally
+
+--------------------------------------------------
+
+SECURITY
+
+RBAC
+
+Audit Logs
+
+Encryption
+
+Backups
+
+MFA
+
+GDPR
+
+SOC2-ready architecture
+
+--------------------------------------------------
+
+DATABASE
+
+Design a normalized PostgreSQL schema with 250+ tables covering every module.
+
+Include
+
+ER Diagram
+
+Foreign Keys
+
+Indexes
+
+Partitioning
+
+Audit Tables
+
+Soft Deletes
+
+--------------------------------------------------
+
+API
+
+Design REST + GraphQL APIs.
+
+Document every endpoint.
+
+Generate OpenAPI documentation.
+
+--------------------------------------------------
+
+AI
+
+Use LLM orchestration.
+
+Conversation Memory.
+
+Prompt Templates.
+
+Vector Database.
+
+RAG.
+
+Tool Calling.
+
+Workflow Engine.
+
+--------------------------------------------------
+
+DESIGN
+
+Apple-quality animations
+
+Glassmorphism
+
+Premium dashboard
+
+Smooth page transitions
+
+Interactive charts
+
+Dark Mode
+
+Light Mode
+
+Fully responsive
+
+--------------------------------------------------
+
+DELIVERABLES
+
+Generate
+
+1. Complete UX
+2. User journeys
+3. Wireframes
+4. High-fidelity UI
+5. Database schema
+6. API documentation
+7. Backend architecture
+8. Frontend architecture
+9. Mobile architecture
+10. AI architecture
+11. Folder structure
+12. Source code
+13. Docker setup
+14. CI/CD pipeline
+15. Deployment scripts
+16. Seed data
+17. Test cases
+18. Demo accounts
+19. Production-ready application
+
+The application should be scalable to support 1 million salons worldwide with enterprise-grade performance, security, and reliability.

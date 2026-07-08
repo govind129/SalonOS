@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "SalonOS — AI Operating System for Modern Salons"
+version = "1.0.0"
+id = "artifacts/salon-os"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22448
+
+[services.development]
+run = "pnpm --filter @workspace/salon-os run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/salon-os", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/salon-os/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22448"
+BASE_PATH = "/"
