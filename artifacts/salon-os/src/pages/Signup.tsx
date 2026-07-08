@@ -111,10 +111,14 @@ export default function Signup() {
             <div className="w-16 h-16 bg-primary/15 rounded-full flex items-center justify-center mx-auto mb-6">
               <CheckCircle2 className="w-8 h-8 text-primary" />
             </div>
-            <h2 className="text-2xl font-bold mb-3">You're on the list.</h2>
+            <h2 className="text-2xl font-bold mb-3">Account created!</h2>
             <p className="text-muted-foreground mb-8">
-              We're setting up your SalonOS workspace. You'll get an email shortly.
+              Let's set up your salon profile and connect WhatsApp so you can start messaging clients.
             </p>
+            <Link href="/onboarding"
+              className="inline-flex items-center justify-center gap-2 w-full bg-primary text-primary-foreground rounded-xl py-3.5 font-semibold hover:bg-primary/90 transition-all hover:shadow-[0_0_24px_rgba(168,85,247,0.4)] mb-3">
+              Set up my workspace →
+            </Link>
             <Link href="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors">
               <ArrowLeft className="w-4 h-4" /> Back to home
             </Link>

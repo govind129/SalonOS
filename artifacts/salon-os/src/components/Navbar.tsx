@@ -1,6 +1,6 @@
 import { Link } from 'wouter';
 import { motion } from 'framer-motion';
-import { Scissors, Menu, X, Moon, Sun } from 'lucide-react';
+import { Scissors, Menu, X, Moon, Sun, Settings } from 'lucide-react';
 import { useState } from 'react';
 import { useTheme } from './theme-provider';
 
@@ -20,7 +20,6 @@ export function Navbar() {
 
   const handleAnchorClick = (href: string) => {
     setIsOpen(false);
-    // Allow wouter to handle navigation; for hash links scroll to target
     if (href.startsWith('#')) {
       const el = document.getElementById(href.slice(1));
       if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -56,7 +55,7 @@ export function Navbar() {
         </div>
       </div>
 
-      <div className="hidden md:flex items-center gap-4">
+      <div className="hidden md:flex items-center gap-3">
         <button
           onClick={() => setTheme(isDark ? 'light' : 'dark')}
           aria-label="Toggle theme"
@@ -64,7 +63,13 @@ export function Navbar() {
         >
           {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
         </button>
-        <Link href="/login" className="text-sm font-medium hover:text-primary transition-colors">
+        <Link href="/settings"
+          aria-label="Admin settings"
+          className="p-2 text-muted-foreground hover:text-foreground transition-colors rounded-full hover:bg-secondary"
+        >
+          <Settings className="w-4 h-4" />
+        </Link>
+        <Link href="/login" className="text-sm font-medium hover:text-primary transition-colors px-2">
           Sign In
         </Link>
         <Link href="/signup" className="text-sm font-medium px-5 py-2.5 bg-primary text-primary-foreground rounded-full hover:bg-primary/90 transition-all hover:shadow-[0_0_20px_rgba(168,85,247,0.4)]">
@@ -109,6 +114,9 @@ export function Navbar() {
           </div>
           <Link href="/login" className="text-lg font-medium" onClick={() => setIsOpen(false)}>Sign In</Link>
           <Link href="/signup" className="text-lg font-medium text-primary" onClick={() => setIsOpen(false)}>Start Free Trial</Link>
+          <Link href="/settings" className="flex items-center gap-2 text-sm text-muted-foreground" onClick={() => setIsOpen(false)}>
+            <Settings className="w-4 h-4" /> Admin Settings
+          </Link>
         </motion.div>
       )}
     </motion.nav>

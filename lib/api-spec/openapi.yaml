@@ -10,6 +10,10 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: settings
+    description: Salon admin settings and profile
+  - name: whatsapp
+    description: WhatsApp messaging via Twilio
 paths:
   /healthz:
     get:
@@ -24,6 +28,97 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /settings:
+    get:
+      operationId: getSettings
+      tags: [settings]
+      summary: Get salon settings
+      description: Returns the current salon profile and WhatsApp/Twilio configuration
+      responses:
+        "200":
+          description: Current settings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SalonSettings"
+    put:
+      operationId: updateSettings
+      tags: [settings]
+      summary: Update salon settings
+      description: Upserts the salon profile and WhatsApp/Twilio configuration
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SalonSettingsInput"
+      responses:
+        "200":
+          description: Updated settings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SalonSettings"
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /whatsapp/send:
+    post:
+      operationId: sendWhatsappMessage
+      tags: [whatsapp]
+      summary: Send a WhatsApp message
+      description: Sends a WhatsApp message to a recipient using the salon's configured Twilio credentials
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WhatsappMessageInput"
+      responses:
+        "200":
+          description: Message result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WhatsappSendResult"
+        "400":
+          description: Validation error or WhatsApp not configured
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /whatsapp/test:
+    post:
+      operationId: testWhatsappConfig
+      tags: [whatsapp]
+      summary: Send a test WhatsApp message
+      description: Sends a test message to verify the salon's Twilio WhatsApp configuration
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WhatsappTestInput"
+      responses:
+        "200":
+          description: Test result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WhatsappSendResult"
+        "400":
+          description: Validation error or WhatsApp not configured
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +129,106 @@ components:
       required:
         - status
 
+    SalonSettings:
+      type: object
+      required:
+        - id
+        - salonName
+        - adminName
+        - adminEmail
+        - adminPhone
+        - twilioAccountSid
+        - whatsappFrom
+        - hasWhatsappConfigured
+        - isOnboarded
+        - updatedAt
+      properties:
+        id:
+          type: integer
+        salonName:
+          type: string
+        adminName:
+          type: string
+        adminEmail:
+          type: string
+        adminPhone:
+          type: string
+        twilioAccountSid:
+          type: string
+          description: Twilio Account SID (auth token is never returned)
+        whatsappFrom:
+          type: string
+          description: WhatsApp sender number (e.g. +14155238886)
+        hasWhatsappConfigured:
+          type: boolean
+          description: True when Account SID, Auth Token, and From number are all set
+        isOnboarded:
+          type: boolean
+          description: True when admin has completed the initial profile setup
+        updatedAt:
+          type: string
+
+    SalonSettingsInput:
+      type: object
+      properties:
+        salonName:
+          type: string
+        adminName:
+          type: string
+        adminEmail:
+          type: string
+        adminPhone:
+          type: string
+        twilioAccountSid:
+          type: string
+          description: Twilio Account SID from console.twilio.com
+        twilioAuthToken:
+          type: string
+          description: Twilio Auth Token (write-only, never returned)
+        whatsappFrom:
+          type: string
+          description: WhatsApp-enabled number e.g. +14155238886
+        isOnboarded:
+          type: boolean
+
+    WhatsappMessageInput:
+      type: object
+      required:
+        - to
+        - message
+      properties:
+        to:
+          type: string
+          description: Recipient phone number in E.164 format (e.g. +919876543210)
+        message:
+          type: string
+          description: Message body text
+
+    WhatsappTestInput:
+      type: object
+      required:
+        - to
+      properties:
+        to:
+          type: string
+          description: Phone number to send the test message to
+
+    WhatsappSendResult:
+      type: object
+      required:
+        - success
+      properties:
+        success:
+          type: boolean
+        messageSid:
+          type: ["string", "null"]
+        error:
+          type: ["string", "null"]
+
+    ErrorResponse:
+      type: object
+      required:
+        - error
+      properties:
+        error:
+          type: string

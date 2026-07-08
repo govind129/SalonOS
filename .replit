@@ -18,3 +18,9 @@ expertMode = true
 [postMerge]
 path = "scripts/post-merge.sh"
 timeoutMs = 20000
+
+[userenv]
+
+[userenv.shared]
+ADMIN_API_KEY = "c8fef1c5987d4a319b75ab7f70a1d3c5"
+VITE_ADMIN_API_KEY = "c8fef1c5987d4a319b75ab7f70a1d3c5"
